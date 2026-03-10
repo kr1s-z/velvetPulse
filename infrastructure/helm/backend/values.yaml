@@ -1,0 +1,20 @@
+replicaCount: 1
+
+image:
+  repository: velvetpulse-backend
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3000
+
+ingress:
+  enabled: true
+  host: backend.lvh.me
+
+env:
+  DATABASE_URL: "postgresql://velvetpulse:velvetpulse@velvetpulse-postgresql:5432/velvetpulse"
+  JWT_SECRET: "change-me-in-production"
+  CLASSIFIER_URL: "http://velvetpulse-classifier:8000"
+  PORT: "3000"

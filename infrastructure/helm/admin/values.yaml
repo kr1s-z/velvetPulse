@@ -1,0 +1,14 @@
+replicaCount: 1
+
+image:
+  repository: velvetpulse-admin
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  host: admin.lvh.me

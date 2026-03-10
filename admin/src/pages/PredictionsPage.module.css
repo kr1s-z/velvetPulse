@@ -1,0 +1,156 @@
+.searchRow {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.searchRow input {
+  max-width: 300px;
+}
+
+.resultCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.tier {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.tier strong {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+.spend {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.spend strong {
+  color: var(--cream);
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.chartRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chartLabel {
+  width: 90px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.chartBarBg {
+  flex: 1;
+  height: 28px;
+  background: var(--bg-primary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.chartBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-hover));
+  border-radius: 4px;
+  transition: width 0.6s ease;
+  min-width: 2px;
+}
+
+.chartValue {
+  width: 55px;
+  font-size: 0.8rem;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--cream);
+}
+
+.basedOn {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.productCard {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+
+.productCard:hover {
+  border-color: var(--gold);
+}
+
+.productHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.productBrand {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.productScore {
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: rgba(201, 168, 76, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.productName {
+  font-size: 0.9rem;
+  color: var(--cream);
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.productFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.productPrice {
+  font-weight: 600;
+  color: var(--cream);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,19 @@
+replicaCount: 1
+
+image:
+  repository: velvetpulse-classifier
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+env:
+  DATABASE_URL: "postgresql://velvetpulse:velvetpulse@velvetpulse-postgresql:5432/velvetpulse"
+  MODEL_DIR: "/app/models"
+
+persistence:
+  enabled: true
+  size: 1Gi
+  mountPath: /app/models

@@ -1,0 +1,18 @@
+.tableWrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.tableWrap table {
+  min-width: 650px;
+}
+
+.paginationWrap {
+  padding: 0 1rem 1rem;
+}

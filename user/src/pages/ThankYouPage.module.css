@@ -1,0 +1,172 @@
+.wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  min-height: 100vh;
+}
+
+.heroSection {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.heartIcon {
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.heroSection h1 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.recommendationsSection {
+  margin-bottom: 60px;
+}
+
+.recommendationsSection h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.recSubtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.productCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.productCard:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.productImage {
+  height: 140px;
+  background: linear-gradient(135deg, #1a1a1a, #222);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--border);
+}
+
+.productInfo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.productBrand {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.productName {
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.4;
+}
+
+.productCategory {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.productPrice {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-top: 4px;
+}
+
+.matchScore {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--gold);
+  text-align: center;
+}
+
+.loadingRec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  padding: 32px 0;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.noRec {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.noRec p {
+  margin-bottom: 4px;
+}
+
+.footer {
+  text-align: center;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footerBrand {
+  font-family: var(--font-heading);
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.footerText {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}

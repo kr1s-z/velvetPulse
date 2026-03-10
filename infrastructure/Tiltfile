@@ -1,0 +1,91 @@
+docker_build(
+    'velvetpulse-backend',
+    context='../backend',
+    dockerfile='../backend/Dockerfile',
+    live_update=[
+        sync('../backend/src', '/app/src'),
+    ],
+)
+
+docker_build(
+    'velvetpulse-classifier',
+    context='../classifier',
+    dockerfile='../classifier/Dockerfile',
+    live_update=[
+        sync('../classifier/app', '/app/app'),
+    ],
+)
+
+docker_build(
+    'velvetpulse-admin',
+    context='../admin',
+    dockerfile='../admin/Dockerfile',
+    live_update=[
+        sync('../admin/src', '/app/src'),
+    ],
+)
+
+docker_build(
+    'velvetpulse-user',
+    context='../user',
+    dockerfile='../user/Dockerfile',
+    live_update=[
+        sync('../user/src', '/app/src'),
+    ],
+)
+
+# Forward ingress-nginx so *.lvh.me domains work on port 8080
+# (port 80 requires sudo; access via http://admin.lvh.me:8080)
+local_resource(
+    'ingress-port-forward',
+    serve_cmd='kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8080:80',
+    resource_deps=['velvetpulse-backend'],
+    labels=['infrastructure'],
+    links=[
+        link('http://admin.lvh.me:8080', 'Admin Panel'),
+        link('http://user.lvh.me:8080', 'User Feedback'),
+        link('http://backend.lvh.me:8080', 'Backend API'),
+    ],
+)
+
+# --- Helm Resources ---
+
+k8s_yaml(helm('helm/postgresql', name='velvetpulse-postgresql'))
+k8s_resource(
+    'velvetpulse-postgresql',
+    labels=['database'],
+)
+
+k8s_yaml(helm('helm/backend', name='velvetpulse-backend'))
+k8s_resource(
+    'velvetpulse-backend',
+    port_forwards=['3000:3000'],
+    resource_deps=['velvetpulse-postgresql'],
+    labels=['backend'],
+)
+
+k8s_yaml(helm('helm/classifier', name='velvetpulse-classifier'))
+k8s_resource(
+    'velvetpulse-classifier',
+    port_forwards=['8000:8000'],
+    resource_deps=['velvetpulse-backend'],
+    labels=['backend'],
+)
+
+k8s_yaml(helm('helm/admin', name='velvetpulse-admin'))
+k8s_resource(
+    'velvetpulse-admin',
+    port_forwards=['5173:80'],
+    resource_deps=['velvetpulse-backend'],
+    labels=['frontend'],
+    links=['http://admin.lvh.me', 'http://localhost:5173'],
+)
+
+k8s_yaml(helm('helm/user', name='velvetpulse-user'))
+k8s_resource(
+    'velvetpulse-user',
+    port_forwards=['5174:80'],
+    resource_deps=['velvetpulse-backend'],
+    labels=['frontend'],
+    links=['http://user.lvh.me', 'http://localhost:5174'],
+)

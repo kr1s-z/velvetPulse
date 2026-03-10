@@ -1,0 +1,5 @@
+apiVersion: v2
+name: velvetpulse-postgresql
+description: VelvetPulse PostgreSQL Database
+version: 0.1.0
+appVersion: "16.0"
